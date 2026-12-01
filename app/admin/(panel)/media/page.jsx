@@ -4,7 +4,7 @@ import { updateAt, removeAt } from '@/lib/admin/arrays'
 import { extractYouTubeId } from '@/lib/admin/youtube'
 import { EditorTopbar, Section, Field, ArrayItem, AddButton, SaveBar, Loading } from '@/components/admin/EditorShell'
 
-const emptyPress = { title: '', source: '', type: '', date: '', url: '' }
+const emptyPress = { title: '', source: '', type: '', date: '', url: '', image: '', description: '' }
 
 export default function MediaEditor() {
   const { data, update, save, saving, msg } = useSectionContent('media')
@@ -48,6 +48,14 @@ export default function MediaEditor() {
               <input className="admin-input" value={featured.title ?? ''} onChange={e => setFeatured('title', e.target.value)} />
             </Field>
             <div className="admin-row">
+              <Field label="Kapak Görseli (opsiyonel)" hint="/images/... yolu ya da https görsel linki. Boşsa YouTube kapağı, o da yoksa kaynak adı gösterilir.">
+                <input className="admin-input" value={featured.image ?? ''} onChange={e => setFeatured('image', e.target.value)} placeholder="https://…" />
+              </Field>
+              <Field label="Link (opsiyonel)" hint="Açılan pencerede buton olarak gösterilir.">
+                <input className="admin-input" type="url" value={featured.url ?? ''} onChange={e => setFeatured('url', e.target.value)} placeholder="https://…" />
+              </Field>
+            </div>
+            <div className="admin-row">
               <Field label="Kaynak / Program">
                 <input className="admin-input" value={featured.source ?? ''} onChange={e => setFeatured('source', e.target.value)} placeholder="Bloomberg HT" />
               </Field>
@@ -60,7 +68,21 @@ export default function MediaEditor() {
             </Field>
           </Section>
 
+          <Section title="Açılan Pencere">
+            <div className="admin-row">
+              <Field label="Link Butonu Metni" hint="Kutuya tıklanınca açılan penceredeki buton.">
+                <input className="admin-input" value={data.openLabel ?? ''} onChange={e => set('openLabel', e.target.value)} />
+              </Field>
+              <Field label="Kapat Butonu Etiketi" hint="Ekran okuyucular için.">
+                <input className="admin-input" value={data.closeLabel ?? ''} onChange={e => set('closeLabel', e.target.value)} />
+              </Field>
+            </div>
+          </Section>
+
           <Section title="Basın Listesi">
+            <Field label="Liste Başlığı">
+              <input className="admin-input" value={data.listTitle ?? ''} onChange={e => set('listTitle', e.target.value)} />
+            </Field>
             <div className="admin-array">
               {press.map((p, i) => (
                 <ArrayItem key={i} label={`Basın ${i + 1}`} onRemove={() => set('press', removeAt(press, i))}>
@@ -79,10 +101,16 @@ export default function MediaEditor() {
                     <Field label="Tarih">
                       <input className="admin-input" value={p.date ?? ''} onChange={e => set('press', updateAt(press, i, { date: e.target.value }))} placeholder="2025" />
                     </Field>
-                    <Field label="Link (opsiyonel)" hint="Doluysa satır tıklanabilir olur.">
+                    <Field label="Link (opsiyonel)" hint="Açılan pencerede buton olur. YouTube linkiyse video pencerede oynar ve kapak otomatik gelir.">
                       <input className="admin-input" type="url" value={p.url ?? ''} onChange={e => set('press', updateAt(press, i, { url: e.target.value }))} placeholder="https://…" />
                     </Field>
                   </div>
+                  <Field label="Kapak Görseli (opsiyonel)" hint="/images/... yolu ya da https görsel linki. Boşsa kutuda kaynak adı yazılır.">
+                    <input className="admin-input" value={p.image ?? ''} onChange={e => set('press', updateAt(press, i, { image: e.target.value }))} placeholder="https://…" />
+                  </Field>
+                  <Field label="Açıklama (opsiyonel)" hint="Açılan pencerede başlığın altında gösterilir.">
+                    <textarea className="admin-textarea" value={p.description ?? ''} onChange={e => set('press', updateAt(press, i, { description: e.target.value }))} rows={3} />
+                  </Field>
                 </ArrayItem>
               ))}
               <AddButton onClick={() => set('press', [...press, emptyPress])}>Basın Ekle</AddButton>

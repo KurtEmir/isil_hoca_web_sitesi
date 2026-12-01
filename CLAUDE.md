@@ -30,7 +30,7 @@ Tasarım kararları için [AGENT.md](./AGENT.md). Token'ların tek doğruluk kay
 2. `lib/content.js` → `getContent(section)` — Supabase'den okur; yoksa veya erişilemezse statik veriye düşer. DB satırı statik varsayılanlarla shallow-merge edilir, böylece yeni eklenen alanlar eski kayıtlarda da çalışır.
 3. Server component'lar `getContent` ile veri çeker. Ana sayfa statik üretilir (`revalidate = 3600`); admin kaydettiğinde `revalidatePath('/', 'layout')` ile anında yenilenir.
 4. Admin editörleri `lib/admin/useSectionContent.js` ile okur, `app/admin/actions.js` → `saveContent` ile yazar.
-5. İletişim formu `app/actions/contact.js` → `sendMessage` ile `messages` tablosuna yazar; admin `/admin/messages`'ta görür.
+5. İletişim formu `app/actions/contact.js` → `sendMessage` mesajı Resend ile `contact.email` adresine e-posta olarak gönderir (`lib/contactMail.js`, yanıtla deyince gönderene gider) ve Supabase erişilebilirse `messages` tablosuna da yazar; admin `/admin/messages`'ta görür. İkisinden biri başarılıysa form başarılı sayılır.
 
 ---
 
@@ -63,6 +63,7 @@ isil_hoca_web_sitesi/
 │   ├── Platforms.jsx           # Ekosistem şeması + platform kartları
 │   ├── EcosystemDiagram.jsx    # Veriden çizilen SVG döngü şeması
 │   ├── Offers.jsx Manifesto.jsx  # Davet seçenekleri, ilkeler
+│   ├── Media.jsx / MediaGallery.jsx  # Medya: görselli kutular, tıklayınca ortada açılan pencere (client)
 │   ├── Affiliations.jsx        # Kurum/yayın listesi (about.affiliations'tan okur)
 │   ├── ArrowIcon.jsx           # Buton ve linklerdeki ok ikonu
 │   ├── Icon.jsx                # Tek ikon ailesi (mic, board, compass); Davet Seçenekleri'nde
@@ -74,6 +75,8 @@ isil_hoca_web_sitesi/
 ├── lib/
 │   ├── content.js              # getContent, CONTENT_SECTIONS
 │   ├── images.js               # resolveImage: /images yolu ya da https linki
+│   ├── media.js                # YouTube ID ve kapak görseli
+│   ├── contactMail.js          # İletişim formu e-postası (Resend)
 │   ├── admin/                  # useSectionContent, arrays, youtube
 │   └── supabase/               # config, public (cookie'siz), server, client
 ├── middleware.js               # /admin koruması
@@ -133,8 +136,10 @@ isil_hoca_web_sitesi/
 ```
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
+RESEND_API_KEY=          # iletişim formu e-postası
+RESEND_FROM=             # isteğe bağlı; boşsa onboarding@resend.dev
 ```
-`.env.example` şablon, `.env.local` lokal değerler (git'e girmez). Vercel'de aynı iki değişken tanımlı olmalı.
+`.env.example` şablon, `.env.local` lokal değerler (git'e girmez). Vercel'de aynı değişkenler tanımlı olmalı. `onboarding@resend.dev` göndereniyle Resend yalnızca hesabın kendi e-postasına gönderir; Resend hesabı `contact.email` adresiyle açılmalı ya da alan adı Resend'de doğrulanmalı.
 
 ---
 

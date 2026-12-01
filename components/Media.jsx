@@ -1,12 +1,32 @@
 import { getContent } from '@/lib/content'
-import ArrowIcon from '@/components/ArrowIcon'
+import { resolveImage } from '@/lib/images'
+import { youtubeIdFrom, youtubeThumbnail } from '@/lib/media'
+import MediaGallery from '@/components/MediaGallery'
 
-const externalLinkProps = { target: '_blank', rel: 'noopener noreferrer' }
+function toEntry(item, meta) {
+  const videoId = youtubeIdFrom(item.videoId) ?? youtubeIdFrom(item.url)
+  const image   = resolveImage(item.image) ?? (videoId ? youtubeThumbnail(videoId) : null)
+
+  return {
+    title:       item.title,
+    mark:        item.source || item.title,
+    meta:        meta.filter(Boolean).join(' · '),
+    description: item.description ?? '',
+    url:         item.url ?? '',
+    videoId,
+    image,
+  }
+}
 
 export default async function Media() {
-  const media = await getContent('media')
-  const f     = media.featured ?? {}
-  const press = (media.press ?? []).filter(p => p.title)
+  const media    = await getContent('media')
+  const f        = media.featured ?? {}
+  const featured = f.title ? toEntry(f, [f.source, f.host]) : null
+  const press    = (media.press ?? [])
+    .filter(p => p.title)
+    .map(p => toEntry(p, [p.source, p.type, p.date]))
+
+  if (!featured && press.length === 0) return null
 
   return (
     <section className="section surface-black media" id="media" aria-labelledby="media-title">
@@ -15,60 +35,17 @@ export default async function Media() {
           <h2 className="t-heading" id="media-title">{media.title}</h2>
         </div>
 
-        <div className="grid-12 media__featured">
-          <div className="media__screen">
-            {media.featuredBadge && <p className="media__badge">{media.featuredBadge}</p>}
-
-            <div className="media__video">
-              {f.videoId ? (
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.videoId)}`}
-                  title={f.title}
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              ) : (
-                <div className="media__video-placeholder">
-                  <div className="media__video-play" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                      <path d="M8 5.5v13l11-6.5z" />
-                    </svg>
-                  </div>
-                  <span>{media.videoPlaceholder}</span>
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div className="media__info">
-            <h3 className="media__featured-title">{f.title}</h3>
-            <p className="media__featured-source">{[f.source, f.host].filter(Boolean).join(' · ')}</p>
-            <p className="media__featured-desc">{f.description}</p>
-          </div>
-        </div>
-
-        {press.length > 0 && (
-          <div className="media__press">
-            {media.listTitle && <h3 className="t-subhead">{media.listTitle}</h3>}
-            <ul className="press" role="list">
-              {press.map((p, i) => {
-                const Row      = p.url ? 'a' : 'div'
-                const rowProps = p.url ? { href: p.url, ...externalLinkProps } : {}
-                return (
-                  <li key={i}>
-                    <Row className="grid-12 press__item" {...rowProps}>
-                      <span className="press__date">{p.date}</span>
-                      <h4 className="press__title">{p.title}</h4>
-                      <span className="press__meta">{[p.source, p.type].filter(Boolean).join(' · ')}</span>
-                      {p.url && <ArrowIcon />}
-                    </Row>
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
-        )}
+        <MediaGallery
+          featured={featured}
+          press={press}
+          labels={{
+            badge:       media.featuredBadge,
+            placeholder: media.videoPlaceholder,
+            listTitle:   media.listTitle,
+            open:        media.openLabel,
+            close:       media.closeLabel,
+          }}
+        />
       </div>
     </section>
   )

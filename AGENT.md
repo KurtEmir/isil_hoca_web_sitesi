@@ -73,7 +73,8 @@ Aşağıdaki değerler `styles/tokens.css` ile birebir aynıdır; o dosya tek do
 --color-on-black:        oklch(99.4% 0.002 30);
 --color-on-black-muted:  oklch(79% 0.008 30);
 --color-rule-on-black:   oklch(99.4% 0.002 30 / 0.16);
---color-black-raised:    oklch(21.5% 0.012 28);         /* platform kartı zemini */
+--color-black-raised:    oklch(21.5% 0.012 28);         /* platform ve medya kutusu, açılan pencere zemini */
+--color-scrim:           oklch(16.5% 0.012 28 / 0.88);  /* açılan pencerenin arkası */
 ```
 
 ### Kurallar
@@ -180,7 +181,7 @@ Refleks fontları kullanma (Inter, Bricolage Grotesque, Instrument Serif, Fraunc
 - **Link:** 2px alt çizgi; hover'da ağırlık 500 → 800 (kayma olmaz).
 - **Menü:** kâğıt zeminli çubuk; 4 link (Hakkımda, Platformlar, Konuşma & Eğitim, Medya; `content/navigation.js`), mürekkep yazı, kırmızı "Konuşmacı Daveti" butonu (`site.navCta`, `topic` ile formdaki Konu'yu doldurur); scroll sonrası altta `--color-rule` çizgisi. Mobil menü açılınca çubuk ve çekmece birlikte kırmızıya döner. 1024px ve altında linkler ve menü butonu yerine hamburger gelir (tablet dikeyde menü taşmasın diye). Çekmece tam ekran kırmızı, `aria-modal`; linkler hover/focus'ta kalınlaşır, bir linke basınca odak hedef bölüme taşınır.
 - **Form (kırmızı zeminde):** etiket üstte, input'lar şeffaf, alt çizgi `--color-on-red-muted`; odakta çizgi beyazlaşır ve zemin `--color-red-deep` olur; zemin ve çizgi `box-shadow` ile iki yana `--sp-3` genişler, metin yerinden kaymaz. Yazılan metin 500, placeholder 300 ağırlıkta (ayrım renkle değil ağırlıkla, kontrast tabanı korunur). Konu bir seçim kutusudur (`contact.subjects`); Davet Seçenekleri'ndeki linkler `data-topic` ile Konu'yu doldurur. Zorunlu olmayan alan "(isteğe bağlı)" diye işaretlenir. Doğrulama tarayıcıya bırakılmaz: hatalı alan kesikli beyaz çizgi alır ve altında `contact.fieldErrors`'tan Türkçe mesaj çıkar; sunucu da aynı kuralı (`lib/contactValidation.js`) uygular.
-- **Medya rozeti:** videonun sol üst köşesinde kırmızı etiket (`media.featuredBadge`). Oynat ikonu kırmızı kare.
+- **Medya (`MediaGallery`, client):** 2026-12-01'de kullanıcı ve PM isteğiyle basın listesi görselli kutulara çevrildi; kart yapısı artık Platformlar ve Medya'da kullanılır, başka bölüme eklenmez. Üstte öne çıkan içerik geniş kutu (7 sütun görsel + metin, sol üstte kırmızı rozet `media.featuredBadge`), altında `media.listTitle` ve 3 sütunlu kutular (≤1024px 2, ≤768px 1). Kutu: `--color-black-raised` zemin, üstte 3px kırmızı çizgi, 16:9 görsel, başlık + kırmızı meta. Görsel sırası: `image` → YouTube kapağı (`url`/`videoId` YouTube ise) → kaynak adı dev yazı (sahte görsel yok). Video kutusunda sağ altta kırmızı kare oynat işareti. Tüm kutu tıklanır (başlıktaki `button` kutuyu kaplar); hover'da başlık kalınlaşır, görsel hafif yakınlaşır. Tıklayınca ortada `<dialog>` açılır: üstte yapışkan şerit (solda meta, sağda kırmızı kare Kapat), altında video (YouTube, otomatik oynar) / görsel / kaynak adı bandı (3:1), başlık, açıklama (`press[].description`) ve link varsa kırmızı buton (`media.openLabel`). Zemin `--color-scrim`, bulanıklık yok; Esc, dışarı tıklama veya Kapat ile kapanır, odak kutuya döner, açıkken sayfa kaymaz.
 - **Hero figürü:** `hero.photo` arka planı silinmiş (şeffaf) bir fotoğraf olmalı; `object-fit: contain` ile sağ alta oturur. ≤768px'de sıra: slogan → CTA → kare kırpılmış figür (baş-omuz) → alıntı → imza.
 - **Hakkımda:** büyük giriş paragrafı + diğer paragraflar, ardından roller tablosu. (Misyon & Vizyon satırları 2026-11-20'de kullanıcı isteğiyle kaldırıldı.)
 - **Footer:** kırmızı kapanışın devamı. Solda isim, tek cümle (`site.footerStatement`) ve e-posta; sağda Menü, Platformlar (Platformlar bölümünden linki olan kartlar) ve Sosyal Medya sütunları; altta telif ve "Başa dön".
@@ -212,7 +213,7 @@ Refleks fontları kullanma (Inter, Bricolage Grotesque, Instrument Serif, Fraunc
 
 ## Layout
 
-- Max genişlik `--max-width: 1280px`, menü yüksekliği `--nav-height: 72px`.
+- Max genişlik `--max-width: 1280px`, menü yüksekliği `--nav-height: 72px`, açılan pencere `--modal-width: 960px`.
 - Hero: `.hero__poster` bir container'dır (`container-type: inline-size`). Slogan ve portre `cqi` ile ölçeklenir, böylece kompozisyon her masaüstü genişliğinde aynı orantıda kalır. ≤768px'de portre sloganın altına iner (%34 genişlik), slogan `21cqi` olur.
 - Kırılımlar: 1024px, 768px, 480px (`main.css` sonunda).
 - Human+ kaydırma hikâyesi için en az 1600px genişliğinde yatay fotoğraf önerilir.
@@ -238,7 +239,7 @@ Refleks fontları kullanma (Inter, Bricolage Grotesque, Instrument Serif, Fraunc
 - [ ] Başlık üstü eyebrow / kicker etiketi (yasak)
 - [ ] Anlamsız bölüm numaraları (01 / 02 / 03); konular panelindeki `03 / 06` sıra göstergesidir, bölüm numarası değil
 - [ ] Hero-metric şablonu (dev rakam bandı)
-- [ ] İkonlu eşit kart ızgarası, iç içe kartlar (Davet Seçenekleri'ndeki ikonlar kart değil, çizgili tablonun sütun başıdır)
+- [ ] İkonlu eşit kart ızgarası, iç içe kartlar (Davet Seçenekleri'ndeki ikonlar kart değil, çizgili tablonun sütun başıdır; Medya kutuları görsellidir, ikonlu değil)
 - [ ] Pill butonlar, gradient, glass/blur, gölge
 - [ ] Krem zemin + serif + kırmızı vurgu (AI kümelenmesi #1)
 - [ ] Monospace etiket kostümü

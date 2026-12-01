@@ -241,34 +241,62 @@ export const media = {
   featuredBadge: "Öne Çıkan",
   videoPlaceholder: "Yakında eklenecek",
   listTitle: "Basında & Sahnede",
+  openLabel: "Bağlantıyı aç",
+  closeLabel: "Kapat",
   featured: {
     title:       "“Yapay zeka öğretmenin yerini alamaz”",
     source:      "Bloomberg HT — Kariyer 4.0",
     host:        "Melis Yaşar ile",
     description: "Yapay zekanın eğitimdeki dönüştürücü rolü, öğretmenin geri döndürülemez önemi ve insan+yapay zeka sinerjisi üzerine kapsamlı bir konuşma.",
-    videoId:     null
+    videoId:     null,
+    image:       "/images/media/kariyer40-haberler.webp",
+    url:         "https://www.haberler.com/egitim/dr-isil-boy-ergul-yapay-zeka-ogretmenin-yerini-19040761-haberi/"
   },
   press: [
     {
-      title:  "Yapay Zeka Okuryazarlığı Eğitimde Yeni Bir Temel Beceri",
+      title:  "Çocuğunuz Sırlarını Yapay Zekaya mı Anlatıyor?",
+      source: "Özlem Denizmen ile Para Durumu",
+      type:   "Video Söyleşi",
+      date:   "2026",
+      url:    "https://www.youtube.com/watch?v=EoFY1xLrtpw",
+      image:  "",
+      description: "Çocukların ödevlerini ve dertlerini yapay zekaya devretmesi, bilişsel tembellik ve yapay zekanın manipülasyon riski üzerine Özlem Denizmen'le bir söyleşi."
+    },
+    {
+      title:  "Öğretmen Gelişir, Toplum Değişir! İşin Geleceğini Bir Bilene Sorduk #7",
       source: "Deniz Akademi",
       type:   "Video Röportaj",
       date:   "2025",
-      url:    ""
+      url:    "https://www.youtube.com/watch?v=TkW4KKLdS4c",
+      image:  "",
+      description: "İşin Geleceği serisinin 24 Kasım bölümünde yapay zekânın eğitime etkileri: sunduğu fırsatlar, hiper kişiselleştirilmiş öğrenme ve riskleri."
+    },
+    {
+      title:  "Dr. Işıl Boy Ergül: Yapay zeka, öğretmenin yerini alamaz",
+      source: "Haberler.com",
+      type:   "Haber",
+      date:   "2025",
+      url:    "https://www.haberler.com/teknoloji/dr-isil-boy-ergul-yapay-zeka-ogretmenin-yerini-19047480-haberi/",
+      image:  "",
+      description: "Kariyer4.0 programında Melis Yaşar'ın konuğu olan Dr. Işıl Boy Ergül, hiçbir teknolojinin öğretmenin yerini dolduramayacağını vurguladı."
     },
     {
       title:  "Eğitimde Dijital Dönüşümün Öncüleri",
       source: "Wtech — Teknolojide Kadın",
       type:   "Basın",
       date:   "2024",
-      url:    ""
+      url:    "",
+      image:  "",
+      description: ""
     },
     {
       title:  "TeacherX: Öğretmenin Dijital Geleceği",
       source: "ETZ Zirvesi",
       type:   "Konuşma",
       date:   "2024",
-      url:    ""
+      url:    "",
+      image:  "",
+      description: ""
     }
   ]
 };

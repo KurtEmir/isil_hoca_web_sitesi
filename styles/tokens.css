@@ -20,6 +20,7 @@
   --color-on-black-muted:  oklch(79% 0.008 30);
   --color-rule-on-black:   oklch(99.4% 0.002 30 / 0.16);
   --color-black-raised:    oklch(21.5% 0.012 28);
+  --color-scrim:           oklch(16.5% 0.012 28 / 0.88);
 
   /* ─── Typography (next/font sets --font-host on <html>) ── */
   --font-sans: var(--font-host), 'Helvetica Neue', Arial, system-ui, sans-serif;
@@ -113,6 +114,7 @@
   /* ─── Layout ─────────────────────────────────── */
   --max-width:     1280px;
   --nav-height:    72px;
+  --modal-width:   960px;
   --section-pad-v: clamp(80px, 9vw, 136px);
   --content-pad-h: clamp(20px, 5vw, 64px);
   --hero-stage-h:  calc(min(100svh, 980px) - var(--nav-height) - 128px);
