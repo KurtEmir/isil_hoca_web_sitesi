@@ -5,7 +5,7 @@ export const site = {
   description: "Eğitim Teknolojileri Uzmanı, Girişimci & Akademisyen",
   url: "https://teacherx.online",
   footerNote: "TeacherX",
-  footerStatement: "Öğretmenleri yapay zeka çağına hazırlayan platformlar kuruyor; okullara ve kurumlara eğitim, danışmanlık ve konuşmalarla eşlik ediyorum.",
+  footerStatement: "Öğretmenleri yapay zeka çağına hazırlayan platformlar kuruyorum; okullara ve kurumlara eğitim, danışmanlık ve konuşmalarla eşlik ediyorum.",
   navCta: { text: "Konuşmacı Daveti", href: "#contact", topic: "Konuşmacı daveti" },
   footerMenuLabel: "Menü",
   footerPlatformsLabel: "Platformlar",
@@ -42,9 +42,9 @@ export const hero = {
 export const about = {
   title: "Eğitimde değişimi\nbir misyon olarak taşıyorum.",
   bio: [
-    "Dr. Işıl Boy Ergül, eğitim teknolojileri alanında Türkiye'nin önde gelen uzmanlarından, girişimcilerinden ve akademisyenlerinden biridir.",
-    "Kariyeri boyunca öğretmenlerin dijital dönüşümüne, eğitimde yapay zekanın doğru kullanımına ve yeni nesil eğitim metotlarına odaklanmıştır.",
-    "Temel felsefesi “Öğretmen gelişir, toplum değişir” üzerine kuruludur; öğretmeni dönüşümün merkez aktörü olarak konumlandırır ve bu fikri her platformda kararlılıkla savunur."
+    "Eğitim teknolojileri ve yapay zeka destekli öğrenme alanlarında çalışmalar yürüten bir akademisyen, eğitim teknoloğu ve girişimciyim. Geçmişte Yıldız Teknik Üniversitesi'nde yürüttüğüm bilişim danışmanlığı görevimin ve Bahçeşehir Üniversitesi'nde verdiğim lisansüstü derslerin yanı sıra, 2012'den bu yana İngiltere'deki Kent Üniversitesi bünyesindeki Pilgrims Teacher Training programında uluslararası eğitmen olarak yer alıyorum.",
+    "Kariyerim boyunca öğretmenlerin dijital dönüşümüne, eğitim teknolojilerinin pedagojik olarak doğru kullanımına ve son dönemde bu alanlara eklemlenen yapay zeka entegrasyonuna odaklandım. Bu vizyonla Eğitim Teknolojileri Zirvesi (ETZ) ve TeacherX'i kurdum. 2015 yılında Apple Distinguished Educator (ADE) unvanına layık görüldüm, Apple ile danışmanlık çalışmalarına halen devam etmekteyim; 2026 yılında ise UNESCO'nun \"Eğitim ve Araştırmada Üretken Yapay Zeka Rehberi\"ni Türkçeye kazandırarak alandaki küresel birikimi ülkemize taşıdım. Ayrıca Avrupa Eğitim Vakfı'nın (ETF) Türkiye Elçisi olarak görev yapıyor, vakfın 'Teaching with AI' çalışma grubunda öğretmenlere yönelik yapay zekâ okuryazarlığı içeriklerinin geliştirilmesine liderlik ediyorum.",
+    "Tüm çalışmalarımın temelinde “Öğretmen gelişir, toplum değişir” felsefesi yer alıyor. Öğretmeni dönüşümün merkez aktörü olarak konumlandırıyor ve bu yaklaşımı kurduğum platformlarla, eğitimlerle ve uluslararası sahnelerde savunmaya devam ediyorum."
   ],
   rolesTitle: "Kuruculuk & Danışmanlık Rolleri",
   roles: [
@@ -54,29 +54,29 @@ export const about = {
       description: "Öğretmenlerin mesleki ve dijital gelişimini destekleyen sürdürülebilir eğitim platformu."
     },
     {
-      org:         "Eğitim Teknolojileri Zirvesi (ETZ)",
+      org:         "StudentX",
       role:        "Kurucu",
-      description: "Türkiye'nin en prestijli eğitim teknolojileri zirvesi; alanın güncel gelişmelerini buluşturan yıllık etkinlik."
+      description: "TeacherX ekosisteminin öğrencilere yönelik yenilikçi eğitim platformu."
     },
     {
-      org:         "Yıldız Teknik Üniversitesi",
-      role:        "Bilişim Danışmanı",
-      description: "Yönetim Rektör Yardımcısı bünyesinde stratejik bilişim danışmanlığı."
+      org:         "Eğitim Teknolojileri Zirvesi (ETZ)",
+      role:        "Kurucu",
+      description: "2014'te Yıldız Teknik Üniversitesi'nde başlayan, Türkiye'nin en kapsamlı eğitim teknolojileri zirvesi."
     },
     {
       org:         "Kent Üniversitesi (UK) & Pilgrims Teacher Training",
       role:        "Eğitim Teknolojileri Eğitmeni",
-      description: "Uluslararası kurumlarda eğitim teknolojileri eğitmenliği."
+      description: "2012'den bu yana uluslararası öğretmenlere yönelik eğitim teknolojileri eğitmenliği."
     }
   ],
   affiliations: {
     label: "Birlikte çalıştığım kurumlar ve yer aldığım yayınlar",
     items: [
-      { name: "TeacherX",                     url: "https://teacherx.online", image: "" },
-      { name: "Eğitim Teknolojileri Zirvesi", url: "", image: "" },
-      { name: "Yıldız Teknik Üniversitesi",   url: "", image: "" },
-      { name: "University of Kent",           url: "", image: "" },
-      { name: "Pilgrims",                     url: "", image: "" },
+      { name: "TeacherX",                      url: "https://teacherx.online", image: "" },
+      { name: "Eğitim Teknolojileri Zirvesi",  url: "", image: "" },
+      { name: "Yıldız Teknik Üniversitesi",    url: "", image: "" },
+      { name: "Bahçeşehir Üniversitesi",       url: "", image: "" },
+      { name: "University of Kent & Pilgrims", url: "", image: "" },
       { name: "Bloomberg HT",                 url: "", image: "" },
       { name: "Deniz Akademi",                url: "", image: "" },
       { name: "Wtech",                        url: "", image: "" }
@@ -86,24 +86,18 @@ export const about = {
 
 export const journey = {
   title: "Yolculuğum",
-  intro: "Bir üniversite kampüsünde başlayan zirve; bir girişime, uluslararası sahnelere ve 50 binden fazla öğretmene uzandı. Hepsinin arkasında tek bir fikir var: öğretmen gelişir, toplum değişir.",
+  intro: "Bir üniversite kampüsünde başlayan zirve; girişimlere, uluslararası sahnelere ve 50 binden fazla öğretmene uzandı. Hepsinin arkasında tek bir fikir var: öğretmen gelişir, toplum değişir.",
   tracks: ["Zirve", "Girişim", "Uluslararası"],
   items: [
-    { year: "2014", track: "Zirve",        title: "Eğitim Teknolojileri Zirvesi başladı", text: "31 Mayıs'ta Yıldız Teknik Üniversitesi Davutpaşa Kampüsü'nde Türkiye'nin ilk eğitim teknolojileri zirvesi düzenlendi." },
-    { year: "2015", track: "Uluslararası", title: "Apple Distinguished Educator",          text: "Apple tarafından Apple Distinguished Educator olarak tanındı." },
-    { year: "2017", track: "Zirve",        title: "ETZ17 · Sihre Yolculuk",                text: "“Sihre Yolculuk” temalı zirve yaklaşık 1.500 katılımcıyı buluşturdu." },
-    { year: "2020", track: "Girişim",      title: "TeacherX kuruldu",                      text: "Doktora tezine dayanan platform 17 Eylül'de kuruldu; ilk eğitim 24 Kasım Öğretmenler Günü'nde yayına girdi." },
-    { year: "2021", track: "Zirve",        title: "ETZ21 · Toplum 5.0",                    text: "8. zirve çevrim içi yapıldı; Andreas Schleicher'in de aralarında olduğu yaklaşık 70 konuşmacı katıldı." },
-    { year: "2021", track: "Girişim",      title: "İlk yıl: 6.000 öğretmen",               text: "TeacherX ilk yılında Türkiye'den ve dünyadan 6 bine yakın öğretmene ulaştı; 124 devlet öğretmeni eğitimlerle sosyal sorumluluk kapsamında buluştu." },
-    { year: "2021", track: "Uluslararası", title: "TeacherX İngiltere'de",                 text: "TeacherX Ltd 28 Eylül'de İngiltere'de kuruldu; Fransa'daki Türkçe öğretmenleri mesleki gelişimleri için TeacherX'i seçti." },
-    { year: "2023", track: "Girişim",      title: "CertifiX kuruldu",                      text: "Öğrencilerin okul içi ve dışı tüm sertifikalarını tek yerde toplayan blockchain tabanlı platform 29 Nisan'da kuruldu." },
-    { year: "2023", track: "Girişim",      title: "Etki yatırımı",                         text: "TeacherX, Türkiye'nin ilk etki yatırım fonu Founder One'dan yatırım aldı." },
-    { year: "2023", track: "Uluslararası", title: "Avrupa yarı finali",                    text: "TeacherX, Avrupa EdTech Startup yarışmasında yarı finale yükseldi." },
-    { year: "2024", track: "Uluslararası", title: "BETT Londra finali",                    text: "TeacherX, Küresel Eğitim Teknolojileri Ödülleri'nde Avrupa ikincisi olarak BETT finaline kaldı; ilk üç yılda 20 binden fazla öğretmene ulaşılmıştı." },
-    { year: "2024", track: "Uluslararası", title: "OEB Global, Berlin",                    text: "“AI Unleashed: Redefining the Learning Experience” başlıklı konuşmayı yaptı." },
-    { year: "2025", track: "Zirve",        title: "ETZ25 · Dijital Uyanış",                text: "12. zirve 1 Mart'ta “Yapay Zeka Çağında Eğitim” temasıyla 2.000'i aşkın katılımcıyı ve 60'tan fazla oturumu buluşturdu." },
+    { year: "2014", track: "Zirve",        title: "Eğitim Teknolojileri Zirvesi başladı", text: "31 Mayıs'ta Yıldız Teknik Üniversitesi'nde Türkiye'nin ilk ve en kapsamlı eğitim teknolojileri zirvesini başlattım." },
+    { year: "2015", track: "Uluslararası", title: "Apple Distinguished Educator",          text: "Apple tarafından “Apple Seçkin Eğitmeni” (ADE) unvanına layık görüldüm." },
+    { year: "2020", track: "Girişim",      title: "TeacherX kuruldu",                      text: "Doktora tezime dayanan çevrim içi öğretmen gelişim platformu TeacherX'i kurdum." },
+    { year: "2023", track: "Girişim",      title: "CertifiX ve Etki Yatırımı",             text: "Öğrenciler için blockchain tabanlı CertifiX'i kurdum; TeacherX ise Türkiye'nin ilk etki yatırım fonu Founder One'dan yatırım aldı." },
+    { year: "2024", track: "Uluslararası", title: "BETT Londra Finali",                    text: "TeacherX, Küresel Eğitim Teknolojileri Ödülleri'nde Avrupa ikincisi olarak Londra'daki BETT finaline kaldı." },
     { year: "2025", track: "Girişim",      title: "50 bin öğretmen",                       text: "TeacherX beş yılı aşkın sürede 500'den fazla kurum ve 50 binden fazla öğretmene ulaştı." },
-    { year: "2026", track: "Zirve",        title: "ETZ26 · Yıkıcı Paradigmalar",           text: "13. zirve 28 Mart'ta İstanbul'da “Yapay Genel Zeka ve Kuantum” temasıyla düzenlendi." }
+    { year: "2026", track: "Uluslararası", title: "UNESCO Rehberi Türkçe Çevirisi",        text: "UNESCO'nun “Eğitim ve Araştırmada Üretken Yapay Zeka Rehberi”nin Türkçe çevirisini tamamladım." },
+    { year: "2026", track: "Girişim",      title: "StudentX kuruldu",                      text: "TeacherX ekosisteminin öğrencilere yönelik yeni platformu StudentX'i hayata geçirdim." },
+    { year: "2026", track: "Zirve",        title: "ETZ26 · Yıkıcı Paradigmalar",           text: "13. Zirveyi 28 Mart'ta İstanbul'da “Yapay Genel Zeka ve Kuantum” temasıyla düzenledik." }
   ]
 };
 
@@ -111,11 +105,11 @@ export const spotlight = {
   photos: [
     { src: "/images/spotlight/etz-sahne.webp",         alt: "Dr. Işıl Boy Ergül, Eğitim Teknolojileri Zirvesi sahnesinde konuşurken", caption: "Eğitim Teknolojileri Zirvesi sahnesinde", text: "2014'te Yıldız Teknik Üniversitesi'nde başlayan zirve, her yıl eğitim ve teknolojinin önde gelen isimlerini aynı sahnede buluşturuyor.", position: "62% 30%" },
     { src: "/images/spotlight/etz25-roportaj.webp",    alt: "Dr. Işıl Boy Ergül, ETZ25'te mikrofon uzatılmış bir röportajda",       caption: "ETZ25 · Dijital Uyanış röportajı",       text: "12. zirve “Yapay Zeka Çağında Eğitim” temasıyla 2.000'i aşkın katılımcıyı ve 60'tan fazla oturumu buluşturdu.", position: "70% 35%" },
-    { src: "/images/spotlight/etz-konusma-salon.webp", alt: "Dolu bir salonda sahnede konuşan Dr. Işıl Boy Ergül",                  caption: "“Gelecek Nesil Öğretmenler” konuşması",  text: "Okullarda ve kurumlarda öğretmenlerle yapay zeka çağında öğretmenliği konuşuyor: yapay zeka öğretmenin yerini almaz, kapasitesini genişletir.", position: "55% 60%" }
+    { src: "/images/spotlight/etz-konusma-salon.webp", alt: "Dolu bir salonda sahnede konuşan Dr. Işıl Boy Ergül",                  caption: "“Gelecek Nesil Öğretmenler” konuşması",  text: "Okullarda ve kurumlarda öğretmenlerle yapay zeka çağında öğretmenliği konuşuyorum: yapay zeka öğretmenin yerini almaz, kapasitesini genişletir.", position: "55% 60%" }
   ],
   backdrop: "Human+",
   caption: "“Yapay zeka eğitimde bir araç değil, yeni bir boyuttur. Bu boyutta eğitimin kalbi yine öğretmendir.”",
-  summary: "2014'ten bu yana Eğitim Teknolojileri Zirvesi'ni yürütüyor; doktora tezine dayanarak kurduğu TeacherX ile 50 binden fazla öğretmene ulaştı. Okullara ve kurumlara yapay zeka okuryazarlığı ve dijital dönüşüm üzerine eğitim ve danışmanlık veriyor, uluslararası sahnelerde konuşuyor. Human+ yaklaşımında yapay zeka öğretmenin yerini almaz, kapasitesini genişletir.",
+  summary: "2014'ten bu yana Eğitim Teknolojileri Zirvesi'ni düzenliyor; doktora tezime dayanarak kurduğum TeacherX ile 50 binden fazla öğretmene ulaşıyorum. Okullara ve kurumlara yapay zeka okuryazarlığı ve dijital dönüşüm üzerine eğitim ve danışmanlık veriyor, uluslararası sahnelerde konuşuyorum. Human+ yaklaşımımda yapay zeka öğretmenin yerini almaz, kapasitesini genişletir.",
   captionSource: "Human+ yaklaşımı · Dr. Işıl Boy Ergül",
   equation: ["Öğretmen", "Yapay Zeka", "Human+"]
 };
@@ -160,7 +154,7 @@ export const platforms = {
       short: "TeacherX",
       focus: "Öğretmen gelişir",
       role: "Kurucu · 2020",
-      description: "Dr. Işıl Boy Ergül'ün doktora tezine dayanarak kurduğu TeacherX, öğretmenlerin mesleki gelişimini destekleyen çevrim içi eğitim platformu. Asenkron eğitimlerden canlı seminerlere, yapay zekâ destekli araçlardan okul bazlı danışmanlığa uzanan bir ekosistem sunuyor.",
+      description: "Doktora tezime dayanarak kurduğum TeacherX, öğretmenlerin mesleki gelişimini destekleyen çevrim içi eğitim platformudur. Asenkron eğitimlerden canlı seminerlere, yapay zekâ destekli araçlardan okul bazlı danışmanlığa uzanan bir ekosistem sunuyor.",
       image: "/images/platforms/teacherx.webp",
       stats: [
         { value: "50K+", label: "Öğretmen" },
@@ -174,21 +168,25 @@ export const platforms = {
       name: "StudentX",
       short: "StudentX",
       focus: "Öğrenci öğrenir",
-      role: "Kurucu",
-      description: "TeacherX ekosisteminin öğrencilere yönelik eğitim platformu.",
+      role: "Kurucu · 2026",
+      description: "TeacherX ekosisteminin öğrencilere yönelik eğitim platformu. Öğrencilerin çağın gerektirdiği dijital ve bilişsel becerileri kazanmasını hedefler.",
       image: "",
-      stats: [],
-      url: "",
-      linkLabel: ""
+      stats: [
+        { value: "10.000+", label: "Öğrenci" }
+      ],
+      url: "https://studentxai.com",
+      linkLabel: "studentxai.com"
     },
     {
       name: "CertifiX",
       short: "CertifiX",
       focus: "Başarı belgelenir",
-      role: "Kurucu",
+      role: "Kurucu · 2023",
       description: "Öğrenciler için blockchain tabanlı sertifika yönetim sistemi. Kazanılan her başarı güvenle belgelenir ve doğrulanabilir.",
       image: "/images/platforms/certifix.webp",
-      stats: [],
+      stats: [
+        { value: "110.000", label: "Öğrenci" }
+      ],
       url: "https://certifixonline.com",
       linkLabel: "certifixonline.com"
     },
@@ -197,7 +195,7 @@ export const platforms = {
       short: "ETZ",
       focus: "Topluluk buluşur",
       role: "Kurucu · 2014",
-      description: "2014'ten bu yana düzenlenen zirve, eğitim ve teknolojinin önde gelen isimlerini her yıl aynı sahnede buluşturuyor. 13. zirvenin (ETZ26) teması “Yıkıcı Paradigmalar: Yapay Genel Zeka ve Kuantum”.",
+      description: "2014'ten bu yana Yıldız Teknik Üniversitesi'nde başlayan yolculuğumuzla, eğitim ve teknolojinin önde gelen isimlerini her yıl aynı sahnede buluşturuyoruz. 13. zirvenin (ETZ26) teması “Yıkıcı Paradigmalar: Yapay Genel Zeka ve Kuantum”.",
       image: "/images/platforms/etz-isil-boy-ergul.webp",
       stats: [
         { value: "13", label: "Zirve" }
@@ -301,32 +299,7 @@ export const insights = {
   title: "Düşündüklerim,\nYazdıklarım.",
   cta: { text: "Tüm Yazılar", href: "" },
   readMoreLabel: "Oku",
-  articles: [
-    {
-      category: "Yapay Zeka",
-      title:    "Bilişsel Teslimiyet: Yapay Zekaya Düşüncemizi Devretmek",
-      excerpt:  "Yapay zekayı bir düşünce ortağı olarak değil de bir düşünce ikamesi olarak kullandığımızda ne kaybediyoruz? Öğretmenler bu tehlikeyi nasıl yönetebilir?",
-      date:     "Haziran 2025",
-      readTime: "6 dk",
-      url:      ""
-    },
-    {
-      category: "Öğretmen Gelişimi",
-      title:    "Human+: Öğretmen ve Yapay Zekanın Sinerjisi",
-      excerpt:  "“Human+” yaklaşımı, yapay zekayı bir araç olarak değil, öğretmenin kapasitesini genişleten bir ortak olarak konumlandırır.",
-      date:     "Nisan 2025",
-      readTime: "8 dk",
-      url:      ""
-    },
-    {
-      category: "Eğitim Politikası",
-      title:    "Yeni Nesil Eğitimde Öğretmenin Değişmeyen Rolü",
-      excerpt:  "Teknoloji ne kadar ilerlerse ilerlesin, eğitimin kalbi insan ilişkisindedir. Peki bu ilişkiyi nasıl koruyoruz?",
-      date:     "Şubat 2025",
-      readTime: "5 dk",
-      url:      ""
-    }
-  ]
+  articles: []
 };
 
 export const contact = {

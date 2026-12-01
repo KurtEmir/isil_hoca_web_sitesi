@@ -9,6 +9,7 @@ export default async function Insights() {
   const cta      = insights.cta
   const hasCta   = Boolean(cta?.href && cta.href !== '#' && cta.text)
   const articles = (insights.articles ?? []).filter(a => a.title)
+  if (articles.length === 0) return null
 
   return (
     <section className="section" id="insights" aria-labelledby="insights-title">
